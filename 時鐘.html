@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="clock">00:00:00</h1>
+    <div id="time"></div>
+    <script>
+        function timedate() {
+            // 1.取得現在時間
+            const now = new Date();
+            //// 明天凌晨 00:00:00
+            const midnight = new Date(
+                now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0
+            );
+            // 剩餘毫秒
+            const diff = midnight - now;
+            // 換算成秒
+            const totalSeconds = Math.floor(diff / 1000);
+            // 時、分、秒
+            let hours = Math.floor(totalSeconds / 3600);
+            let minutes = Math.floor((totalSeconds % 3600) / 60);
+            let seconds = totalSeconds % 60;
+            // 補零
+            hours = String(hours).padStart(2, "0");
+            minutes = String(minutes).padStart(2, "0");
+            seconds = String(seconds).padStart(2, "0");
+            // 顯示
+            document.querySelector("#clock").textContent =
+                `${hours}:${minutes}:${seconds}`;
+        }
+        // 先執行一次
+        timedate();
+
+        // 每秒更新一次
+        setInterval(timedate, 1000);
+    </script>
+</body>
+
+</html>
